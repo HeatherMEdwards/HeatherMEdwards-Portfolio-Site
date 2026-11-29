@@ -121,9 +121,9 @@ const socialLink = ({ href, label, icon }, size, className) =>
   `<a${className ? ` class="${className}"` : ""} href="${href}" target="_blank" rel="noreferrer noopener"><img src="/assets/images/shared/${icon}" alt="${label}" width="${size}" height="${size}"/></a>`;
 
 const footer = () =>
-  `<footer class="site-footer"><p class="copyright"><strong>${COPYRIGHT}</strong></p><div class="footer-social" aria-label="Social links">${SOCIAL.map(
+  `<footer class="site-footer"><div class="footer-social" aria-label="Social links">${SOCIAL.map(
     (social) => socialLink(social, 20)
-  ).join("")}</div></footer>`;
+  ).join("")}</div><p class="copyright"><strong>${COPYRIGHT}</strong></p></footer>`;
 
 class SiteFooter extends HTMLElement {
   connectedCallback() {
