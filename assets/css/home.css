@@ -21,7 +21,7 @@
   margin: 0;
   padding: 16px 16px 0;
   color: #000;
-  font-family: var(--font-serif);
+  font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: 36px;
   font-weight: 700;
   line-height: 1.05;
@@ -155,8 +155,9 @@
     width: 69.27%;
     margin: 0 0 10px 18.82%;
     padding: 56px 0 0;
+    font-family: 'Cormorant Garamond', Georgia, serif;
     font-size: clamp(32px, 4.375vw, 56px);
-    font-weight: 400;
+    font-weight: 700;
     line-height: 1;
     letter-spacing: 0.05em;
   }
