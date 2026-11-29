@@ -24,13 +24,13 @@
   font-family: var(--font-serif);
   font-size: 36px;
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0.04em;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
 }
 
 .hero__name {
   margin: 0;
-  padding: 8px 16px 0;
+  padding: 24px 16px 0;
   font-family: var(--font-serif);
   font-size: 26px;
   font-weight: 400;
@@ -39,11 +39,21 @@
 
 .hero__bio {
   margin: 0;
-  padding: 12px 16px 0;
+  padding: 20px 16px 0;
   color: #000;
   font-family: var(--font-sans);
   font-size: 18px;
   line-height: 1.4;
+}
+
+/* On phones, center the heading, the name/subhead, and the short bio that sits
+   above the photo. Desktop (min-width: 751px) keeps its existing alignment. */
+@media (max-width: 750px) {
+  .hero h1,
+  .hero__name,
+  .hero__bio {
+    text-align: center;
+  }
 }
 
 .hero__photo {
