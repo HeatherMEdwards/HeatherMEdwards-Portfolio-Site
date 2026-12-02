@@ -294,12 +294,12 @@ img {
 /* Footer. */
 .site-footer {
   padding: 12px 16px 13px;
-  background: #9f9f9f;
+  background: transparent;
 }
 
 .site-footer .copyright {
-  margin: 0 0 11px;
-  color: #ffffff;
+  margin: 11px 0 0;
+  color: #000000;
   font-family: var(--font-sans);
   font-size: 14px;
   line-height: normal;
@@ -313,7 +313,7 @@ img {
 }
 
 .tall-footer .site-footer .copyright {
-  margin-bottom: 20px;
+  margin-top: 20px;
   line-height: 17px;
 }
 
@@ -323,7 +323,7 @@ img {
   }
 
   .tall-footer .site-footer .copyright {
-    margin-bottom: 32px;
+    margin-top: 32px;
   }
 }
 
@@ -348,8 +348,8 @@ img {
 
 .site-footer .footer-social img {
   display: block;
-  width: 30px;
-  height: 30px;
+  width: 21px;
+  height: 21px;
 }
 
 .visually-hidden {

@@ -106,11 +106,18 @@
   width: calc(100% - 32px);
   max-width: 980px;
   margin: 24px auto 0;
-  padding-bottom: 21px;
+  padding-bottom: 48px;
   color: #404040;
   font-family: var(--font-sans);
   font-size: 18px;
   line-height: 1.4;
+}
+
+/* Extra breathing room on phones between the last bio link and the footer icons. */
+@media (max-width: 750px) {
+  .home-body {
+    padding-bottom: 64px;
+  }
 }
 
 .home-body p {
