@@ -23,6 +23,7 @@ To fix an oversized image (macOS; WebP needs `brew install webp`):
 ```sh
 node scripts/optimize-image.mjs path/to/image.png --max 1200
 node scripts/optimize-image.mjs "assets/Interviews and Features/clipping.jpg" --max 1600 --text
+node scripts/optimize-image.mjs path/to/detailed-photo.jpg --max 1000 --webp   # still too big as JPEG
 ```
 
 It updates the pages that use the image. See the Images section of [AGENTS.md](AGENTS.md).

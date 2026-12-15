@@ -34,11 +34,10 @@ const ROOT = process.cwd();
 // Limits. `px` is the long side, `kb` the file size.
 // A file used on several pages must meet the strictest of their limits.
 //
-// The default is loose for now so the check passes on current main.
-// #212 tightens it to { px: 1200, kb: 200 } once the gallery images are
-// right-sized. Interviews keeps 1600px: its lightbox shows images full-screen.
+// 1200px covers full-width images on 3× phones (430px CSS). Interviews keeps
+// 1600px: its lightbox shows images full-screen.
 const LIMITS = {
-  default: { px: 1600, kb: 500 },
+  default: { px: 1200, kb: 200 },
   pages: {
     interviews: { px: 1600, kb: 400 },
   },
@@ -46,7 +45,9 @@ const LIMITS = {
 
 // Deliberate exceptions, by path, with a reason. Keep this short.
 //   'assets/images/faith/hero.jpg': { px: 2000, kb: 350, reason: 'full-width hero, measured 1280px CSS' },
-const EXCEPTIONS = {};
+const EXCEPTIONS = {
+  'assets/images/404/404-world-signpost.jpg': { px: 1600, kb: 200, reason: 'full-width on desktop (1246px CSS at 1280), #212' },
+};
 
 // Images whose <img> width/height deliberately differ from the file's shape
 // because CSS crops them (object-fit: cover). Skips the shape warning.
