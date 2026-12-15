@@ -32,9 +32,9 @@ GitHub Pages serves image files exactly as committed (Wix used to resize them au
 | Pages | Longest side | File size |
 |---|---|---|
 | Interviews (full-screen lightbox) | 1600px | 400 KB |
-| All other pages | 1600px for now; 1200px after #212 | 500 KB for now; 200 KB after #212 |
+| All other pages | 1200px | 200 KB |
 
-- **Before committing a new or changed image, run** `node scripts/optimize-image.mjs <file> --max <px>` (add `--text` for posters and press clippings). It resizes, compresses, strips camera metadata, and updates `src` and `width`/`height` on every page that uses the file.
+- **Before committing a new or changed image, run** `node scripts/optimize-image.mjs <file> --max <px>` (add `--text` for posters and press clippings, `--webp` for detailed photos that stay too big as JPEG). It resizes, compresses, strips camera metadata, and updates `src` and `width`/`height` on every page that uses the file.
 - Photos are JPEG or WebP, never PNG. PNG is only for images that need transparency.
 - **`node scripts/check-images.mjs` must pass.** It runs on every PR ("Image Check") and fails on missing files and oversized images. Add an exception to its config only with a one-line reason.
 
