@@ -3,13 +3,16 @@
 // Resize and compress images for the web, and update the pages that use them.
 //
 // Usage:
-//   node scripts/optimize-image.mjs <file>... [--max 1200] [--text] [--quality N]
+//   node scripts/optimize-image.mjs <file>... [--max 1200] [--text] [--webp] [--quality N]
 //                                   [--no-html] [--dry-run]
 //
 //   --max N      longest side in px (default 1200; use 1600 for Interviews)
 //   --text       image is mostly text (poster, press clipping): save as WebP
 //                at higher quality so small text stays crisp
-//   --quality N  override the starting quality (JPEG 80, WebP 82, --text 88)
+//   --webp       save a photo as WebP instead of JPEG. Use it when a detailed
+//                photo (fine patterns, foliage) stays too big as JPEG
+//   --quality N  override the starting quality (JPEG 80, WebP 82, --text 88),
+//                on the usual 0–100 scale of most image tools
 //   --no-html    don't edit the pages; only print what to change
 //   --dry-run    show what would happen; write nothing
 //
@@ -46,12 +49,13 @@ const files = args.filter((a, i) => !a.startsWith('--') && !VALUE_OPTS.has(args[
 
 const MAX = Number(opt('max', 1200));
 const TEXT = flag('text');
+const WEBP = flag('webp');
 const DRY = flag('dry-run');
 const HTML = !flag('no-html');
 const QUALITY = opt('quality', null);
 
 if (!files.length || !Number.isFinite(MAX)) {
-  console.error('Usage: node scripts/optimize-image.mjs <file>... [--max 1200] [--text] [--quality N] [--no-html] [--dry-run]');
+  console.error('Usage: node scripts/optimize-image.mjs <file>... [--max 1200] [--text] [--webp] [--quality N] [--no-html] [--dry-run]');
   process.exit(2);
 }
 
@@ -68,8 +72,14 @@ const CWEBP = findTool('cwebp', ['/opt/homebrew/bin', '/usr/local/bin']);
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'optimize-image-'));
 process.on('exit', () => fs.rmSync(tmpDir, { recursive: true, force: true }));
 
+// sips (Apple ImageIO) uses its own quality scale: its 55 gives about the
+// same file size and PSNR as quality 80 in libjpeg-based tools (measured on
+// this site's photos, #212). Convert so --quality means the usual thing.
+const SIPS_OFFSET = 25;
+
 function encodeJpeg(input, size, q) {
   if (!SIPS) throw new Error('sips not found (it ships with macOS)');
+  q = Math.max(1, q - SIPS_OFFSET);
   const out = path.join(tmpDir, `out-${q}.jpg`);
   const resize = size ? ['-z', String(size.height), String(size.width)] : [];
   execFileSync(SIPS, [...resize, '-s', 'format', 'jpeg', '-s', 'formatOptions', String(q), input, '--out', out], { stdio: 'pipe' });
@@ -101,7 +111,7 @@ for (const arg of files) {
 
   const ext = path.extname(rel);
   let target;
-  if (TEXT || info.format === 'webp' || (info.format === 'png' && info.alpha)) target = 'webp';
+  if (TEXT || WEBP || info.format === 'webp' || (info.format === 'png' && info.alpha)) target = 'webp';
   else target = 'jpeg';
   const newExt = target === 'webp' ? '.webp' : (info.format === 'jpeg' ? ext : '.jpg');
   const newRel = rel.slice(0, -ext.length) + newExt;
@@ -119,7 +129,7 @@ for (const arg of files) {
   const q0 = Number(QUALITY ?? (target === 'webp' ? (TEXT ? 88 : 82) : 80));
   let data, q;
   try {
-    for (q = q0; q >= 70; q -= 4) {
+    for (q = q0; q >= 70; q -= 3) {
       data = target === 'webp' ? encodeWebp(file, size, q) : encodeJpeg(file, size, q);
       if (data.length < oldBytes) break;
     }
