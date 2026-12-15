@@ -1,0 +1,13 @@
+name: Image Check
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  check-images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check asset references and image sizes
+        run: node scripts/check-images.mjs
